@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import AssessmentFlow from './components/AssessmentFlow';
 import AdminDashboard from './components/AdminDashboard';
 import Login from './components/Login';
@@ -21,8 +21,8 @@ function App() {
         <header className="app-header">
           <div className="logo">Turquoic Developer Assessment</div>
           <nav>
-            <Link to="/">Assessment</Link>
-            <Link to="/admin">Admin</Link>
+            <NavLink to="/" end className={({ isActive }) => isActive ? "active" : ""}>Assessment</NavLink>
+            <NavLink to="/admin" className={({ isActive }) => isActive ? "active" : ""}>Admin</NavLink>
           </nav>
         </header>
         <main>
