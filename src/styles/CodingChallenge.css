@@ -1,0 +1,102 @@
+.coding-challenge-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    height: calc(100vh - 200px);
+    min-height: 600px;
+}
+
+.challenge-instructions {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    overflow-y: auto;
+}
+
+.instructions-content ul,
+.instructions-content ol {
+    padding-left: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.instructions-content li {
+    margin-bottom: 0.5rem;
+}
+
+.example-output {
+    background-color: rgba(15, 23, 42, 0.5);
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+}
+
+.example-output pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.code-editor-section {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--card-bg);
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    overflow: hidden;
+}
+
+.editor-header {
+    padding: 1rem;
+    background-color: rgba(15, 23, 42, 0.5);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.language-badge {
+    font-size: 0.75rem;
+    background-color: rgba(139, 92, 246, 0.1);
+    color: var(--accent-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.code-textarea {
+    flex: 1;
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    padding: 1rem;
+    color: var(--text-primary);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    resize: none;
+    box-sizing: border-box;
+}
+
+.code-textarea:focus {
+    outline: none;
+}
+
+.editor-actions {
+    padding: 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 1024px) {
+    .coding-challenge-container {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .code-textarea {
+        min-height: 400px;
+    }
+}
