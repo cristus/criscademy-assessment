@@ -1,16 +1,73 @@
-# React + Vite
+# Turquoic Developer Assessment App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive assessment platform designed to evaluate developer candidates and categorize them into specific training pathways based on their skills in programming, AI tools usage, and deployment basics.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### For Candidates
+- **Interactive Assessment Flow**: A guided step-by-step assessment.
+- **Skill Evaluation**: Quizzes on Programming, AI Tools, and Deployment.
+- **Coding Challenge**: A real-time coding environment (text-based) to solve a specific problem.
+- **Motivation Essay**: A section for candidates to express their interest.
+- **Instant Result**: Immediate categorization (A: Foundational, B: Ready, C: Advanced) upon completion.
 
-## React Compiler
+### For Administrators
+- **Admin Dashboard**: View all candidate submissions and their statuses.
+- **Content Management**: 
+    - Edit Quiz Questions and Options.
+    - Update Coding Challenge instructions.
+    - Configure **Pathway Logic** (Edit score thresholds for categories A, B, C).
+- **Security**: Password-protected admin access.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
+- **Frontend**: React.js (Vite)
+- **Styling**: Vanilla CSS (Custom properties & responsive design)
+- **Routing**: React Router DOM
+- **Data Persistence**: LocalStorage (Mock Backend)
 
-## Expanding the ESLint configuration
+## 📦 Installation & Setup
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/cristus/criscademy-assessment.git
+   cd criscademy-assessment
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Run Locally**
+   ```bash
+   npm run dev
+   ```
+   The app will run at `http://localhost:5173`.
+
+## 🔐 Admin Access
+
+To access the Admin Dashboard:
+1. Navigate to `/admin` (e.g., `http://localhost:5173/admin`).
+2. Login with the following credentials:
+   - **Password:** `admin123`
+
+## 🌍 Deployment
+
+This project is optimized for deployment on **Netlify** or **Render**.
+
+### Netlify (Recommended)
+1. Import the repository from GitHub.
+2. Build Command: `npm run build`
+3. Publish Directory: `dist`
+4. The included `public/_redirects` file handles routing automatically.
+
+## 📂 Project Structure
+
+```
+src/
+├── components/      # React components (Quiz, Results, AdminDashboard, etc.)
+├── services/        # Logic for Data & Auth (ContentService, AuthService)
+├── styles/          # CSS files for each component
+├── data/            # Initial static data (can be overridden by Admin config)
+└── App.jsx          # Main application component with Routing
+```
