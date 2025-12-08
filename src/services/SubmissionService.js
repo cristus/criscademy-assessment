@@ -22,8 +22,9 @@ export const SubmissionService = {
             scores: data.scores,
             answers: data.answers,
             coding_response: data.codingResponse,
-            motivation_response: data.motivationResponse,
-            timestamp: new Date().toISOString()
+            motivation_response: data.motivationResponse
+            // created_at is handled automatically by Postgres default
+            // timestamp: new Date().toISOString() // REMOVED: column doesn't exist
         };
 
         const { data: result, error } = await supabase
@@ -42,7 +43,7 @@ export const SubmissionService = {
         const { data, error } = await supabase
             .from('submissions')
             .select('*')
-            .order('timestamp', { ascending: false });
+            .order('created_at', { ascending: false });
 
         if (error) {
             console.error('Error fetching submissions:', error);
@@ -53,8 +54,9 @@ export const SubmissionService = {
         return data.map(sub => ({
             id: sub.id,
             email: sub.email,
+            email: sub.email,
             status: sub.status || 'Pending Review',
-            timestamp: sub.timestamp || sub.created_at,
+            timestamp: sub.created_at, // Use created_at from DB
             scores: sub.scores,
             answers: sub.answers,
             codingResponse: sub.coding_response,
@@ -74,8 +76,9 @@ export const SubmissionService = {
         return {
             id: data.id,
             email: data.email,
+            email: data.email,
             status: data.status,
-            timestamp: data.timestamp,
+            timestamp: data.created_at, // Use created_at
             scores: data.scores,
             answers: data.answers,
             codingResponse: data.coding_response,
@@ -99,8 +102,9 @@ export const SubmissionService = {
         return {
             id: sub.id,
             email: sub.email,
+            email: sub.email,
             status: sub.status,
-            timestamp: sub.timestamp,
+            timestamp: sub.created_at, // Use created_at
             scores: sub.scores,
             answers: sub.answers,
             codingResponse: sub.coding_response,
