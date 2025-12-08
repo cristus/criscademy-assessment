@@ -62,7 +62,7 @@ const AssessmentFlow = () => {
         setCurrentStep(STEPS.AI_TOOLS);
     };
 
-    const handleMotivationSubmit = (essay) => {
+    const handleMotivationSubmit = async (essay) => {
         setMotivationResponse(essay);
 
         // Save submission
@@ -79,8 +79,14 @@ const AssessmentFlow = () => {
             codingResponse: codingResponse
         };
 
-        SubmissionService.saveSubmission(finalData);
-        setCurrentStep(STEPS.RESULTS);
+        try {
+            await SubmissionService.saveSubmission(finalData);
+            setCurrentStep(STEPS.RESULTS);
+        } catch (error) {
+            console.error("Failed to save submission", error);
+            // Optionally handle error UI here, but for now just log it
+            alert("There was an error saving your submission. Please try again.");
+        }
     };
 
     const renderStep = () => {

@@ -1,37 +1,110 @@
-const STORAGE_KEY = 'assessment_submissions';
+import { supabase } from '../lib/supabaseClient';
 
 export const SubmissionService = {
-    saveSubmission: (data) => {
-        const submissions = SubmissionService.getSubmissions();
-        const newSubmission = {
-            id: Date.now().toString(),
-            timestamp: new Date().toISOString(),
+    saveSubmission: async (data) => {
+        const submissionData = {
+            // Let Supabase handle ID and Timestamp if configured, or send them.
+            // Usually better to let DB handle defaults, but for consistency:
             status: 'Pending Review',
             ...data
+            // Note: Arrays/Objects like 'scores' and 'answers' need to be stored as JSONB in Supabase
+            // or separate tables. For simplicity, assuming the table has a 'data' jsonb column
+            // OR we flattened the schema.
+            // Let's assume a 'data' JSONB column for complex objects to minimize schema changes.
         };
-        submissions.push(newSubmission);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
-        return newSubmission;
-    },
 
-    getSubmissions: () => {
-        const data = localStorage.getItem(STORAGE_KEY);
-        return data ? JSON.parse(data) : [];
-    },
+        // Simplified approach: Insert explicit columns if possible, but for rapid migration:
+        // We will assume the table has: id, email, status, created_at, answers (jsonb), scores (jsonb), coding_response (text), motivation_response (text)
 
-    getSubmissionById: (id) => {
-        const submissions = SubmissionService.getSubmissions();
-        return submissions.find(s => s.id === id);
-    },
+        const payload = {
+            email: data.email,
+            status: 'Pending Review',
+            scores: data.scores,
+            answers: data.answers,
+            coding_response: data.codingResponse,
+            motivation_response: data.motivationResponse,
+            timestamp: new Date().toISOString()
+        };
 
-    updateSubmission: (id, updates) => {
-        const submissions = SubmissionService.getSubmissions();
-        const index = submissions.findIndex(s => s.id === id);
-        if (index !== -1) {
-            submissions[index] = { ...submissions[index], ...updates };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
-            return submissions[index];
+        const { data: result, error } = await supabase
+            .from('submissions')
+            .insert([payload])
+            .select();
+
+        if (error) {
+            console.error('Error saving submission:', error);
+            throw error;
         }
-        return null;
+        return result[0];
+    },
+
+    getSubmissions: async () => {
+        const { data, error } = await supabase
+            .from('submissions')
+            .select('*')
+            .order('timestamp', { ascending: false });
+
+        if (error) {
+            console.error('Error fetching submissions:', error);
+            return [];
+        }
+
+        // Map back to app structure if needed (camelCase)
+        return data.map(sub => ({
+            id: sub.id,
+            email: sub.email,
+            status: sub.status || 'Pending Review',
+            timestamp: sub.timestamp || sub.created_at,
+            scores: sub.scores,
+            answers: sub.answers,
+            codingResponse: sub.coding_response,
+            motivationResponse: sub.motivation_response
+        }));
+    },
+
+    getSubmissionById: async (id) => {
+        const { data, error } = await supabase
+            .from('submissions')
+            .select('*')
+            .eq('id', id)
+            .single();
+
+        if (error) return null;
+
+        return {
+            id: data.id,
+            email: data.email,
+            status: data.status,
+            timestamp: data.timestamp,
+            scores: data.scores,
+            answers: data.answers,
+            codingResponse: data.coding_response,
+            motivationResponse: data.motivation_response
+        };
+    },
+
+    updateSubmission: async (id, updates) => {
+        const { data, error } = await supabase
+            .from('submissions')
+            .update(updates)
+            .eq('id', id)
+            .select();
+
+        if (error) {
+            console.error('Error updating submission:', error);
+            return null;
+        }
+
+        const sub = data[0];
+        return {
+            id: sub.id,
+            email: sub.email,
+            status: sub.status,
+            timestamp: sub.timestamp,
+            scores: sub.scores,
+            answers: sub.answers,
+            codingResponse: sub.coding_response,
+            motivationResponse: sub.motivation_response
+        };
     }
 };

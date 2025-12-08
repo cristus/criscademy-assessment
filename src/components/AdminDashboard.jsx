@@ -16,11 +16,16 @@ const AdminDashboard = () => {
 
     useEffect(() => {
         if (activeTab === 'submissions') {
-            setSubmissions(SubmissionService.getSubmissions());
+            loadSubmissions();
         } else {
             loadContent(contentSection);
         }
     }, [activeTab, contentSection]);
+
+    const loadSubmissions = async () => {
+        const data = await SubmissionService.getSubmissions();
+        setSubmissions(data);
+    };
 
     const loadContent = (section) => {
         let data;
@@ -75,8 +80,8 @@ const AdminDashboard = () => {
         setTimeout(() => setSaveStatus(''), 3000);
     };
 
-    const handleStatusUpdate = (id, newStatus) => {
-        const updated = SubmissionService.updateSubmission(id, { status: newStatus });
+    const handleStatusUpdate = async (id, newStatus) => {
+        const updated = await SubmissionService.updateSubmission(id, { status: newStatus });
         if (updated) {
             setSubmissions(prev => prev.map(s => s.id === id ? updated : s));
             if (selectedSubmission?.id === id) {
